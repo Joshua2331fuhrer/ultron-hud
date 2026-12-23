@@ -1,0 +1,6 @@
+{
+  "name": "J.A.R.V.I.S. Core — Multimodal Voice & Vision HUD",
+  "description": "Futuristic AI voice, vision, screen-share, and hand-gesture spatial assistant powered by Three.js, MediaPipe Hands, and Gemini Live.",
+  "requestFramePermissions": ["microphone", "camera", "display-capture"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated ULTRON operator profile, workspace mode, and briefing preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "preferredTheme": {
+          "type": "string",
+          "enum": ["cyber-cyan", "solar-gold", "neon-crimson"],
+          "maxLength": 32
+        },
+        "hudMode": {
+          "type": "string",
+          "enum": ["standard", "focus", "debug", "briefing"],
+          "maxLength": 32
+        },
+        "briefingTopic": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "wakeWordArmed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "preferredTheme", "hudMode", "wakeWordArmed", "createdAt", "updatedAt"]
+    },
+    "HudCard": {
+      "title": "HudCard",
+      "description": "Persisted spatial HUD card (note, timer, checklist, calculation, code, chart, map, translation, diagram, document, or flashcards).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["note", "timer", "checklist", "calculation", "code", "chart", "map", "translation", "diagram", "document", "flashcards"],
+          "maxLength": 32
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "data": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "type", "title", "data", "createdAt", "updatedAt"]
+    },
+    "TranscriptEntry": {
+      "title": "TranscriptEntry",
+      "description": "Persisted conversation log item owned by the signed-in user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "speaker": {
+          "type": "string",
+          "enum": ["user", "assistant", "system"],
+          "maxLength": 16
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "timestamp": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "speaker", "text", "timestamp", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and workspace preferences scoped strictly to the authenticated owner."
+    },
+    "/users/{userId}/cards/{cardId}": {
+      "schema": { "$ref": "#/entities/HudCard" },
+      "description": "User's persisted HUD projection cards."
+    },
+    "/users/{userId}/transcripts/{entryId}": {
+      "schema": { "$ref": "#/entities/TranscriptEntry" },
+      "description": "User's persisted conversation transcript history."
+    }
+  }
+}
