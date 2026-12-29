@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --hud-bg: #04080f;
+    --hud-surface: rgba(8, 15, 28, 0.78);
+    --hud-surface-elevated: rgba(12, 22, 40, 0.88);
+    --hud-accent: #22d3ee;
+    --hud-accent-soft: rgba(34, 211, 238, 0.16);
+    --hud-accent-border: rgba(34, 211, 238, 0.32);
+    --hud-secondary: #3b82f6;
+  }
+
+  [data-theme="solar-gold"] {
+    --hud-bg: #0a0703;
+    --hud-surface: rgba(24, 17, 7, 0.78);
+    --hud-surface-elevated: rgba(34, 24, 10, 0.88);
+    --hud-accent: #fbbf24;
+    --hud-accent-soft: rgba(251, 191, 36, 0.16);
+    --hud-accent-border: rgba(251, 191, 36, 0.34);
+    --hud-secondary: #f97316;
+  }
+
+  [data-theme="neon-crimson"] {
+    --hud-bg: #0b0406;
+    --hud-surface: rgba(26, 9, 14, 0.78);
+    --hud-surface-elevated: rgba(38, 12, 19, 0.88);
+    --hud-accent: #fb7185;
+    --hud-accent-soft: rgba(251, 113, 133, 0.16);
+    --hud-accent-border: rgba(251, 113, 133, 0.34);
+    --hud-secondary: #ef4444;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--hud-bg);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: 0.01em;
+    color: #f1f5f9;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--hud-accent-border) rgba(3, 8, 16, 0.52);
+  }
+
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: rgba(3, 8, 16, 0.55);
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--hud-accent) 46%, rgba(255, 255, 255, 0.12)) 0%,
+      color-mix(in srgb, var(--hud-secondary) 44%, rgba(15, 23, 42, 0.65)) 100%
+    );
+    border-radius: 9999px;
+    border: 1.5px solid rgba(3, 8, 16, 0.72);
+    box-shadow: 0 0 8px var(--hud-accent-soft);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--hud-accent) 82%, white) 0%,
+      var(--hud-secondary) 100%
+    );
+    box-shadow: 0 0 12px var(--hud-accent-soft);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+.font-display {
+  font-family: "Chakra Petch", sans-serif;
+}
+
+.font-mono-hud {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sleek glassmorphic panel styling without heavy backdrop-blur over WebGL */
+.hud-panel {
+  background: linear-gradient(
+    145deg,
+    var(--hud-surface-elevated) 0%,
+    var(--hud-surface) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 16px 40px -12px rgba(0, 0, 0, 0.68);
+}
+
+.hud-panel-accent {
+  background: linear-gradient(
+    145deg,
+    var(--hud-surface-elevated) 0%,
+    var(--hud-surface) 100%
+  );
+  border: 1px solid var(--hud-accent-border);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 0 24px -8px var(--hud-accent-soft),
+    0 16px 40px -12px rgba(0, 0, 0, 0.72);
+}
+
+.hud-scrollbar {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hud-accent-border) rgba(3, 8, 16, 0.45);
+}
+
+.hud-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.hud-scrollbar::-webkit-scrollbar-track {
+  background: rgba(3, 8, 16, 0.48);
+  border-radius: 9999px;
+  margin-block: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.hud-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--hud-accent) 55%, rgba(255, 255, 255, 0.16)) 0%,
+    color-mix(in srgb, var(--hud-secondary) 50%, rgba(15, 23, 42, 0.55)) 100%
+  );
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 10px var(--hud-accent-soft);
+}
+
+.hud-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    var(--hud-accent) 0%,
+    var(--hud-secondary) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
